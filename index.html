@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر [حازم عمرو] الاحترافي</title>
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --sidebar-width: 240px;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: white;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .main-wrapper { display: flex; flex: 1; }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--card-bg);
+            padding: 20px 15px;
+            border-left: 1px solid rgba(255,255,255,0.1);
+            position: sticky;
+            top: 80px;
+            height: calc(100vh - 80px);
+        }
+
+        .sidebar-nav { list-style: none; padding: 0; }
+        .sidebar-nav li { margin-bottom: 12px; }
+        .sidebar-nav button {
+            width: 100%;
+            background: #2d3748;
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            color: white;
+            text-align: right;
+            padding: 15px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        .sidebar-nav button:hover, .sidebar-nav button.active {
+            background: var(--primary);
+            color: black;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+        }
+
+        .content { flex: 1; padding: 30px; }
+        .section { display: none; }
+        .section.active { display: block; }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card:hover { transform: translateY(-8px); border-color: var(--primary); }
+        .card img { width: 100%; height: 160px; object-fit: contain; margin-bottom: 15px; border-radius: 8px; }
+        
+        .price { color: var(--primary); font-size: 1.4rem; font-weight: bold; margin-bottom: 15px; }
+        
+        .button-group { display: flex; gap: 8px; justify-content: center; }
+        .btn {
+            padding: 10px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border: none;
+            flex: 1;
+        }
+        .btn-add { background: var(--primary); color: black; }
+        .btn-details { background: #475569; color: white; }
+
+        #cart-items { background: #111827; padding: 20px; border-radius: 12px; border: 1px dashed var(--primary); }
+        .cart-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #374151; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>متجر [حازم عمرو] ⌨️🖱️</h1>
+    <p>السلة بها: <span id="cart-count">0</span> منتجات</p>
+</header>
+
+<div class="main-wrapper">
+    <aside class="sidebar">
+        <ul class="sidebar-nav">
+            <li><button class="active" onclick="showSection('keyboards', this)">⌨️ الكيبوردات</button></li>
+            <li><button onclick="showSection('mice', this)">🖱️ المواسات</button></li>
+            <li><button onclick="showSection('cart', this)">🛒 السلة</button></li>
+        </ul>
+    </aside>
+
+    <main class="content">
+        <section id="keyboards" class="section active">
+            <h2>قسم الكيبوردات المميزة</h2>
+            <div class="container">
+                <div class="card">
+                    <img src="https://m.media-amazon.com/images/I/61WqplMXN6L._AC_SY450_.jpg">
+                    <h3>Magick refiner mk13</h3>
+                    <div class="price">900 EGP</div>
+                    <div class="button-group">
+                        <button class="btn btn-add" onclick="addToCart('Magick refiner mk13', 900)">إضافة للسلة</button>
+                        <a href="kb1.html" class="btn btn-details">التفاصيل</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://m.media-amazon.com/images/I/81VHQDAobHL._AC_UF894,1000_QL80_.jpg">
+                    <h3>Custom 60% Keyboard</h3>
+                    <div class="price">1250 EGP</div>
+                    <div class="button-group">
+                        <button class="btn btn-add" onclick="addToCart('Custom 60% Keyboard', 1250)">إضافة للسلة</button>
+                        <a href="kb2.html" class="btn btn-details">التفاصيل</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://press.razer.com/wp-content/uploads/2024/09/bwv43-1024x507.jpg">
+                    <h3>Wireless Pro Gaming</h3>
+                    <div class="price">3200 EGP</div>
+                    <div class="button-group">
+                        <button class="btn btn-add" onclick="addToCart('Wireless Pro Gaming', 3200)">إضافة للسلة</button>
+                        <a href="kb3.html" class="btn btn-details">التفاصيل</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mice" class="section">
+            <h2>قسم المواسات الاحترافية</h2>
+            <div class="container">
+                <div class="card">
+                    <img src="https://www.abcshop-eg.com/web/image/product.product/1653/image_1920?unique=a0eb23d">
+                    <h3>Logitech G502 Hero</h3>
+                    <div class="price">2200 EGP</div>
+                    <div class="button-group">
+                        <button class="btn btn-add" onclick="addToCart('Logitech G502 Hero', 2200)">إضافة للسلة</button>
+                        <a href="m1.html" class="btn btn-details">التفاصيل</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAgrFd9_kqTCpzc1rSXuxq4kBgrKnaQ6Kmdw&s">
+                    <h3>Razer DeathAdder V2</h3>
+                    <div class="price">1800 EGP</div>
+                    <div class="button-group">
+                        <button class="btn btn-add" onclick="addToCart('Razer DeathAdder V2', 1800)">إضافة للسلة</button>
+                        <a href="m2.html" class="btn btn-details">التفاصيل</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsnae1N_yrr7s0KgvVVTQnCXVezeCW08pFYA&s">
+                    <h3>SteelSeries Rival 3</h3>
+                    <div class="price">950 EGP</div>
+                    <div class="button-group">
+                        <button class="btn btn-add" onclick="addToCart('SteelSeries Rival 3', 950)">إضافة للسلة</button>
+                        <a href="m3.html" class="btn btn-details">التفاصيل</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cart" class="section">
+            <h2>سلة المشتريات</h2>
+            <div id="cart-items">
+                <p style="text-align:center; opacity:0.5;">السلة فارغة حالياً..</p>
+            </div>
+            <div style="margin-top:20px; text-align: left;">
+                <h2 id="total-price">إجمالي المبلغ: 0 EGP</h2>
+                <button class="btn btn-add" style="max-width:200px; padding:15px;" onclick="alert('تم إرسال طلبك!')">إتمام الشراء</button>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+    // بياناتك اللي جبناها
+    const TELEGRAM_TOKEN = "8552442341:AAGhSdw1Or1ZAmzwTsdQ5ftx3SCPPYhyLLg";
+    const CHAT_ID = "7601132417"; //
+
+    function sendTelegramMessage(text) {
+        const url = `https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(text)}`;
+        fetch(url).catch(err => console.error("Telegram Error:", err));
+    }
+
+    // إشعار فوري عند دخول أي حد للموقع
+    window.onload = function() {
+        sendTelegramMessage("🚀 يا حازم! فيه حد فتح متجرك دلوقتي!");
+    }
+
+    let cart = [];
+    let total = 0;
+
+    function showSection(sectionId, btn) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(sectionId).classList.add('active');
+        document.querySelectorAll('.sidebar-nav button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    function addToCart(name, price) {
+        cart.push({name, price});
+        total += price;
+        updateUI();
+        // إشعار لما حد يضيف منتج للسلة
+        sendTelegramMessage(`🛒 زبون ضاف (${name}) للسلة بسعر ${price} EGP`);
+    }
+
+    function updateUI() {
+        document.getElementById('cart-count').innerText = cart.length;
+        const cartDiv = document.getElementById('cart-items');
+        if (cart.length === 0) {
+            cartDiv.innerHTML = '<p style="text-align:center; opacity:0.5;">السلة فارغة حالياً..</p>';
+        } else {
+            cartDiv.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <span>${item.name}</span>
+                    <span style="color:var(--primary)">${item.price} EGP</span>
+                </div>
+            `).join('');
+        }
+        document.getElementById('total-price').innerText = `إجمالي المبلغ: ${total} EGP`;
+    }
+</script>
+</body>
+</html>
